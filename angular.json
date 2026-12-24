@@ -127,6 +127,15 @@
           "options": {
             "port": 4200
           }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "src/app/**/*.ts",
+              "src/app/**/*.html"
+            ]
+          }
         }
       }
     },
@@ -232,6 +241,15 @@
           "defaultConfiguration": "development",
           "options": {
             "port": 4201
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/cartoes/src/**/*.ts",
+              "projects/cartoes/src/**/*.html"
+            ]
           }
         }
       }
