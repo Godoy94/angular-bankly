@@ -4,28 +4,32 @@ on:
   push:
     branches: [main]
   pull_request:
+    branches: [main]
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
-      - name: Baixar o código
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Instalar o Node
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 22
           cache: npm
 
-      - name: Instalar dependências
+      - name: Install dependencies
         run: npm ci --legacy-peer-deps
 
-      - name: Rodar os testes
-        run: npx ng test --watch=false
+      - name: Lint
+        run: npm run lint
 
-      - name: Build do shell (bankly)
-        run: npx ng build bankly
+      - name: Test
+        run: npm test
 
-      - name: Build do remote (cartoes)
+      - name: Build shell (bankly)
+        run: npm run build
+
+      - name: Build remote (cartoes)
         run: npx ng build cartoes
